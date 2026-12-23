@@ -137,15 +137,15 @@ Filters and groupings on these keys match nothing once resource attributes follo
 |---|---|---|---|
 | 1 | HostHighCPU | Prometheus | instance -> service.instance.id or host.name |
 | 3 | HostDown | Prometheus | job -> service.name |
-| 6 | CheckoutLatencyHigh | Prometheus | service -> service.name; env -> deployment.environment |
+| 6 | CheckoutLatencyHigh | Prometheus | service -> service.name; env -> deployment.environment.name |
 | 7 | CheckoutErrorRateBusinessHours | Prometheus | service -> service.name |
 | 8 | PaymentsBatchMissing | Prometheus | job -> service.name |
 | 9 | PaymentsPodRestarts | Prometheus | namespace -> k8s.namespace.name |
-| 10 | API p95 latency | Grafana | env -> deployment.environment |
+| 10 | API p95 latency | Grafana | env -> deployment.environment.name |
 | 13 | Legacy cron heartbeat | Grafana | job -> service.name |
-| 14 | [P1] Web CPU high on {{host.name}} | Datadog | host -> host.name; env -> deployment.environment; service -> service.name |
+| 14 | [P1] Web CPU high on {{host.name}} | Datadog | host -> host.name; env -> deployment.environment.name; service -> service.name |
 | 15 | Disk in use /data | Datadog | host -> host.name |
-| 16 | Checkout p99 latency (APM) | Datadog | service -> service.name; env -> deployment.environment |
+| 16 | Checkout p99 latency (APM) | Datadog | service -> service.name; env -> deployment.environment.name |
 | 17 | Nightly reconciliation did not complete | Datadog | job -> service.name |
 
 ### Unit-sensitive threshold (9)
@@ -347,7 +347,7 @@ A small built-in table of common host, system and HTTP metrics. **It is not exha
 
 | Label key | Alerts using it | Typical OTel attribute | Note |
 |---|---|---|---|
-| env | 4 | deployment.environment | deployment.environment.name in newer semantic conventions |
+| env | 4 | deployment.environment.name | deployment.environment is the older, deprecated name |
 | host | 2 | host.name | - |
 | instance | 1 | service.instance.id or host.name | OTel-to-Prometheus exporters still emit 'instance' (from service.instance.id), with different values |
 | job | 4 | service.name | OTel-to-Prometheus exporters set 'job' from service.namespace/service.name |

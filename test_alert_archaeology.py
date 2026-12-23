@@ -369,8 +369,15 @@ class TestFlags(unittest.TestCase):
     def test_label_rename(self):
         r, _, _ = demo_result()
         d = by_name(r, "[P1] Web CPU high on {{host.name}}").flag("LABEL_RENAME").detail
+        # Verify both host and env mappings use the updated name
         self.assertIn("host -> host.name", d)
-        self.assertIn("env -> deployment.environment", d)
+        self.assertIn("env -> deployment.environment.name", d)
+        # Ensure the environment key is also renamed correctly
+        self.assertEqual(aa.LABEL_RENAMES["env"][0], "deployment.environment.name")
+        self.assertEqual(aa.LABEL_RENAMES["environment"][0], "deployment.environment.name")
+        # Verify the note mentions the deprecated name
+        self.assertEqual(aa.LABEL_RENAMES["env"][1], "deployment.environment is the older, deprecated name")
+        self.assertEqual(aa.LABEL_RENAMES["environment"][1], "deployment.environment is the older, deprecated name")
         self.assertIsNone(by_name(r, "DiskAlmostFull").flag("LABEL_RENAME"))
 
     def test_unit(self):
